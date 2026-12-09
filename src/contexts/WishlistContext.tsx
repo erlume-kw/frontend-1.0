@@ -1,6 +1,8 @@
 'use client';
 
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import { useRouter } from '@/i18n/navigation';
+import SignInPromptModal from '@/components/SignInPromptModal';
 import {
   getMe,
   getAccessToken,
@@ -45,8 +47,13 @@ const toWishlistItem = (i: Item): WishlistItem => ({
 });
 
 export function WishlistProvider({ children }: { children: React.ReactNode }) {
+  const router = useRouter();
   const [items, setItems] = useState<WishlistItem[]>([]);
   const [userId, setUserId] = useState<string | null>(null);
+  // Shown when a guest tries to save a bag — saving requires an account, which
+  // is exactly the signup we want. Lives in the context so EVERY ♥ (product,
+  // home, /new, drops, cards) prompts, not just the product page.
+  const [signInPromptOpen, setSignInPromptOpen] = useState(false);
 
   // Load the signed-in user's saved wishlist from the backend. Guests get an
   // empty list — the ♥ prompts them to sign in before anything is saved, which
@@ -80,7 +87,11 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
   // so a missing userId is treated defensively as "ignore".
   const toggleWishlist = useCallback(
     (item: WishlistItem) => {
-      if (!userId) return;
+      if (!userId) {
+        // Guest tried to save → make them sign in / create an account first.
+        setSignInPromptOpen(true);
+        return;
+      }
       setItems((prev) => {
         const has = prev.some((i) => i.id === item.id);
         if (has) {
@@ -99,6 +110,14 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
   return (
     <WishlistContext.Provider value={{ items, toggleWishlist, isInWishlist, count: items.length, reload }}>
       {children}
+      <SignInPromptModal
+        visible={signInPromptOpen}
+        onClose={() => setSignInPromptOpen(false)}
+        onSignIn={() => {
+          setSignInPromptOpen(false);
+          router.push('/sign-in');
+        }}
+      />
     </WishlistContext.Provider>
   );
 }

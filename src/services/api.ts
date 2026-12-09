@@ -573,20 +573,20 @@ export async function submitNotifyRequest(email: string, item: Pick<Item, '_id' 
 
 // ─── Wishlist ─────────────────────────────────────────────────────────────────
 
-export async function fetchWishlist(): Promise<Item[]> {
-  const data = await request<ApiList<Item>>('/api/wishlist');
-  return data.data;
+export async function fetchWishlist(userId: string): Promise<Item[]> {
+  const data = await request<{ success: boolean; data: { item_ids: Item[] } }>(`/api/wishlist/${userId}`);
+  return data.data?.item_ids ?? [];
 }
 
-export async function addToWishlist(itemId: string): Promise<void> {
-  await request('/api/wishlist', {
+export async function addToWishlist(userId: string, itemId: string): Promise<void> {
+  await request(`/api/wishlist/${userId}/items`, {
     method: 'POST',
-    body: JSON.stringify({ itemId }),
+    body: JSON.stringify({ item_id: itemId }),
   });
 }
 
-export async function removeFromWishlist(itemId: string): Promise<void> {
-  await request(`/api/wishlist/${itemId}`, { method: 'DELETE' });
+export async function removeFromWishlist(userId: string, itemId: string): Promise<void> {
+  await request(`/api/wishlist/${userId}/items/${itemId}`, { method: 'DELETE' });
 }
 
 // ─── Orders ───────────────────────────────────────────────────────────────────

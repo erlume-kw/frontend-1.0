@@ -15,6 +15,7 @@ import PasswordInput from '@/components/ui/PasswordInput';
 import { login, register, requestEmailOtp, requestPasswordReset, resetPassword } from '@/services/api';
 import VerifyEmailModal from '@/components/VerifyEmailModal';
 import ErrorModal from '@/components/ErrorModal';
+import { useWishlist } from '@/contexts/WishlistContext';
 
 function Toast({ message }: { message: string }) {
   return (
@@ -33,6 +34,7 @@ const fieldErrorClass = 'mt-1 block font-dm text-[12px] text-error';
 export default function SignInRegisterPage() {
   const isDesktop = useIsDesktop();
   const router = useRouter();
+  const { reload: reloadWishlist } = useWishlist();
   const t = useTranslations('SignIn');
   const locale = useLocale();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -109,6 +111,7 @@ export default function SignInRegisterPage() {
     setLoading(true);
     try {
       await login(signInEmail, signInPassword);
+      await reloadWishlist(); // pull their saved wishlist in now that they're signed in
       setToastMessage(t('signedIn'));
       setToastVisible(true);
       setTimeout(() => {

@@ -999,5 +999,15 @@
     "text": "Join our list for early access to new arrivals and exclusive pieces.",
     "dismiss": "No, thanks",
     "closeAria": "Close"
+  },
+  "NewsletterPage": {
+    "title": "STAY IN THE LOOP",
+    "subtitle": "Be the first to know about new drops, restocks, and features, straight to your inbox.",
+    "highlightsTitle": "What you'll get",
+    "highlights": [
+      { "title": "Exclusive pieces", "body": "First look at rare and limited bags the moment they land." },
+      { "title": "New features", "body": "Be the first to try what we're building next." }
+    ],
+    "note": "No spam. Unsubscribe anytime."
   }
 }

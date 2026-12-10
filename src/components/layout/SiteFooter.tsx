@@ -158,7 +158,7 @@ const footerLinkClass = 'font-clash rtl:font-light text-[16px] leading-[25px] te
 const dropHref = (d: Drop) => `/drops/${encodeURIComponent(d.name)}?dropId=${d._id}`;
 
 // ─── Mobile footer ────────────────────────────────────────────────────────────
-function MobileFooter({ drops }: { drops: Drop[] }) {
+function MobileFooter({ drops, hideNewsletter = false }: { drops: Drop[]; hideNewsletter?: boolean }) {
   const [open, setOpen] = useState<string | null>(null);
   const router = useRouter();
   const t = useTranslations('Footer');
@@ -167,9 +167,11 @@ function MobileFooter({ drops }: { drops: Drop[] }) {
   return (
     <footer className="bg-primary">
       {/* Newsletter — top of footer */}
-      <div className="p-4 pt-12">
-        <NewsletterSection compact />
-      </div>
+      {!hideNewsletter && (
+        <div className="p-4 pt-12">
+          <NewsletterSection compact />
+        </div>
+      )}
 
       {/* Nav links accordion */}
       <div className="p-4">
@@ -217,7 +219,7 @@ function MobileFooter({ drops }: { drops: Drop[] }) {
 }
 
 // ─── Desktop footer ───────────────────────────────────────────────────────────
-function DesktopFooter({ drops }: { drops: Drop[] }) {
+function DesktopFooter({ drops, hideNewsletter = false }: { drops: Drop[]; hideNewsletter?: boolean }) {
   const router = useRouter();
   const t = useTranslations('Footer');
   const { dropName } = useDropText();
@@ -225,11 +227,13 @@ function DesktopFooter({ drops }: { drops: Drop[] }) {
   return (
     <footer className="bg-primary">
       {/* Newsletter — top of footer */}
-      <MaxWidthContainer>
-        <div className="px-16 pb-12 pt-20">
-          <NewsletterSection />
-        </div>
-      </MaxWidthContainer>
+      {!hideNewsletter && (
+        <MaxWidthContainer>
+          <div className="px-16 pb-12 pt-20">
+            <NewsletterSection />
+          </div>
+        </MaxWidthContainer>
+      )}
 
       {/* Links grid */}
       <MaxWidthContainer>
@@ -269,7 +273,7 @@ function DesktopFooter({ drops }: { drops: Drop[] }) {
   );
 }
 
-export default function SiteFooter() {
+export default function SiteFooter({ hideNewsletter = false }: { hideNewsletter?: boolean } = {}) {
   const isDesktop = useIsDesktop();
   const [drops, setDrops] = useState<Drop[]>([]);
 
@@ -280,5 +284,7 @@ export default function SiteFooter() {
       .catch(e => console.error('SiteFooter drops fetch error:', e));
   }, []);
 
-  return isDesktop ? <DesktopFooter drops={drops} /> : <MobileFooter drops={drops} />;
+  return isDesktop
+    ? <DesktopFooter drops={drops} hideNewsletter={hideNewsletter} />
+    : <MobileFooter drops={drops} hideNewsletter={hideNewsletter} />;
 }

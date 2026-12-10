@@ -75,6 +75,7 @@ export default function NewsletterPage() {
     <PageLayout
       menu={<SideMenu visible={menuOpen} onClose={() => setMenuOpen(false)} />}
       header={<SiteHeader onMenuPress={() => setMenuOpen(true)} />}
+      hideFooterNewsletter
     >
       <MaxWidthContainer>
         {/* Hero */}

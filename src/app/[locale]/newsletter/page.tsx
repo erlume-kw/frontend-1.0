@@ -32,8 +32,6 @@ export default function NewsletterPage() {
   const [verifying, setVerifying] = useState(false);
   const [otpModalVisible, setOtpModalVisible] = useState(false);
 
-  const highlights = t.raw('highlights') as { title: string; body: string }[];
-
   const showError = (message: string) => {
     setEmailError(message);
     setErrorOpen(true);
@@ -122,20 +120,7 @@ export default function NewsletterPage() {
           </div>
         </div>
 
-        {/* Feature highlights */}
-        <div className={`flex flex-col gap-5 pb-12 pt-12 ${isDesktop ? 'px-16' : 'px-4'}`}>
-          <span className="font-clash font-medium text-[13px] uppercase tracking-[1.5px] text-muted">
-            {t('highlightsTitle')}
-          </span>
-          <div className={`grid gap-6 ${isDesktop ? 'grid-cols-2' : 'grid-cols-1'}`}>
-            {highlights.map((h, i) => (
-              <div key={i} className="flex flex-col gap-2 border-t border-border pt-4">
-                <span className="font-clash font-medium text-[18px] leading-[1.3] text-primary">{h.title}</span>
-                <span className="font-dm text-[14px] leading-6 text-muted">{h.body}</span>
-              </div>
-            ))}
-          </div>
-        </div>
+        <div className="h-16" />
       </MaxWidthContainer>
 
       <ErrorModal

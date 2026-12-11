@@ -9,8 +9,6 @@ interface PageLayoutProps {
   menu?: React.ReactNode;
   overlay?: React.ReactNode;
   backgroundColor?: string;
-  /** Hide the footer's newsletter signup — e.g. on the standalone /newsletter page. */
-  hideFooterNewsletter?: boolean;
 }
 
 /**
@@ -24,7 +22,6 @@ export default function PageLayout({
   menu,
   overlay,
   backgroundColor = '#FFFFFF',
-  hideFooterNewsletter = false,
 }: PageLayoutProps) {
   return (
     <div className="flex min-h-screen flex-col" style={{ backgroundColor }}>
@@ -35,7 +32,7 @@ export default function PageLayout({
         <div className="sticky top-[76px] z-40 md:top-[98px]">{overlay}</div>
       ) : null}
       <div className="flex flex-1 flex-col">{children}</div>
-      <SiteFooter hideNewsletter={hideFooterNewsletter} />
+      <SiteFooter />
     </div>
   );
 }

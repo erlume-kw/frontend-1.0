@@ -18,9 +18,8 @@ const SHOW_DELAY_MS = 3500;
 
 const isValidEmail = (val: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim());
 
-// Don't interrupt these flows with a newsletter ask. "/newsletter" is the
-// dedicated signup page — the popup would just cover the same form.
-const SUPPRESSED = ['/unsubscribe', '/checkout', '/sell-with-us', '/newsletter'];
+// Don't interrupt these flows with a newsletter ask.
+const SUPPRESSED = ['/unsubscribe', '/checkout', '/sell-with-us'];
 
 function seen(): boolean {
   try {

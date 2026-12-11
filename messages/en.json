@@ -552,7 +552,7 @@
       },
       {
         "title": "Essential Cookies",
-        "body": "Required for the site to work — keeping you signed in, remembering your cart, and completing payment. These cannot be switched off."
+        "body": "Used for core functions, like remembering your language and helping keep you signed in."
       },
       {
         "title": "Analytics",
@@ -560,7 +560,7 @@
       },
       {
         "title": "Managing Cookies",
-        "body": "You can clear or block cookies in your browser. Blocking essential cookies will prevent checkout from working."
+        "body": "You can clear or block cookies in your browser settings."
       },
       {
         "title": "Cookie Duration",
@@ -999,10 +999,5 @@
     "text": "Join our list for early access to new arrivals and exclusive pieces.",
     "dismiss": "No, thanks",
     "closeAria": "Close"
-  },
-  "NewsletterPage": {
-    "title": "STAY IN THE LOOP",
-    "subtitle": "Be the first to know about new drops, restocks, and features, straight to your inbox.",
-    "note": "No spam. Unsubscribe anytime."
   }
 }

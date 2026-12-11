@@ -158,7 +158,7 @@ const footerLinkClass = 'font-clash rtl:font-light text-[16px] leading-[25px] te
 const dropHref = (d: Drop) => `/drops/${encodeURIComponent(d.name)}?dropId=${d._id}`;
 
 // ─── Mobile footer ────────────────────────────────────────────────────────────
-function MobileFooter({ drops, hideNewsletter = false }: { drops: Drop[]; hideNewsletter?: boolean }) {
+function MobileFooter({ drops }: { drops: Drop[] }) {
   const [open, setOpen] = useState<string | null>(null);
   const router = useRouter();
   const t = useTranslations('Footer');
@@ -167,11 +167,9 @@ function MobileFooter({ drops, hideNewsletter = false }: { drops: Drop[]; hideNe
   return (
     <footer className="bg-primary">
       {/* Newsletter — top of footer */}
-      {!hideNewsletter && (
-        <div className="p-4 pt-12">
-          <NewsletterSection compact />
-        </div>
-      )}
+      <div className="p-4 pt-12">
+        <NewsletterSection compact />
+      </div>
 
       {/* Nav links accordion */}
       <div className="p-4">
@@ -219,7 +217,7 @@ function MobileFooter({ drops, hideNewsletter = false }: { drops: Drop[]; hideNe
 }
 
 // ─── Desktop footer ───────────────────────────────────────────────────────────
-function DesktopFooter({ drops, hideNewsletter = false }: { drops: Drop[]; hideNewsletter?: boolean }) {
+function DesktopFooter({ drops }: { drops: Drop[] }) {
   const router = useRouter();
   const t = useTranslations('Footer');
   const { dropName } = useDropText();
@@ -227,13 +225,11 @@ function DesktopFooter({ drops, hideNewsletter = false }: { drops: Drop[]; hideN
   return (
     <footer className="bg-primary">
       {/* Newsletter — top of footer */}
-      {!hideNewsletter && (
-        <MaxWidthContainer>
-          <div className="px-16 pb-12 pt-20">
-            <NewsletterSection />
-          </div>
-        </MaxWidthContainer>
-      )}
+      <MaxWidthContainer>
+        <div className="px-16 pb-12 pt-20">
+          <NewsletterSection />
+        </div>
+      </MaxWidthContainer>
 
       {/* Links grid */}
       <MaxWidthContainer>
@@ -273,7 +269,7 @@ function DesktopFooter({ drops, hideNewsletter = false }: { drops: Drop[]; hideN
   );
 }
 
-export default function SiteFooter({ hideNewsletter = false }: { hideNewsletter?: boolean } = {}) {
+export default function SiteFooter() {
   const isDesktop = useIsDesktop();
   const [drops, setDrops] = useState<Drop[]>([]);
 
@@ -285,6 +281,6 @@ export default function SiteFooter({ hideNewsletter = false }: { hideNewsletter?
   }, []);
 
   return isDesktop
-    ? <DesktopFooter drops={drops} hideNewsletter={hideNewsletter} />
-    : <MobileFooter drops={drops} hideNewsletter={hideNewsletter} />;
+    ? <DesktopFooter drops={drops} />
+    : <MobileFooter drops={drops} />;
 }

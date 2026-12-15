@@ -280,5 +280,7 @@ export default function SiteFooter() {
       .catch(e => console.error('SiteFooter drops fetch error:', e));
   }, []);
 
-  return isDesktop ? <DesktopFooter drops={drops} /> : <MobileFooter drops={drops} />;
+  return isDesktop
+    ? <DesktopFooter drops={drops} />
+    : <MobileFooter drops={drops} />;
 }

@@ -466,10 +466,15 @@ export default function ProductPageClient() {
     </div>
   );
 
-  const notifyBlock = isSold ? (
+  // Wait-list / notify block: shown for SOLD pieces ("tell me if a similar one
+  // drops") AND for UPCOMING teaser pieces ("join the wait-list for this bag").
+  // Guests can sign up with just an email (verified by OTP); the drop-launch
+  // engine then emails them the moment the piece goes live.
+  const showWaitlist = isSold || item.dropStatus === 'upcoming';
+  const notifyBlock = showWaitlist ? (
     <div className="mb-7 mt-7 flex flex-col gap-[14px]">
       <span className="text-justify font-dm font-medium text-black" style={{ fontSize: contentSize, lineHeight: `${contentLine}px` }}>
-        {t('notifyText')}
+        {item.dropStatus === 'upcoming' ? t('waitlistText') : t('notifyText')}
       </span>
       {notifySuccess ? (
         <span className="font-dm font-medium text-secondary" style={{ fontSize: contentSize }}>

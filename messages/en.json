@@ -403,7 +403,7 @@
       },
       {
         "title": "Authentication & Verification",
-        "body": "All items are authenticated. We reserve the right to decline any item we cannot verify. Counterfeit items result in account suspension and forfeiture of earnings. Items that fail authentication are returned to you. If they are not collected, our Uncollected Items terms apply, except that they will not be relisted."
+        "body": "All items are authenticated. We reserve the right to decline any item we cannot verify. Counterfeit items result in account suspension. Items that fail authentication are returned to you. If they are not collected, our Uncollected Items terms apply, except that they will not be relisted."
       },
       {
         "title": "Prohibited Items",
@@ -474,9 +474,9 @@
       {
         "title": "How we protect it",
         "items": [
-          "Bank details and sensitive information are encrypted in transit using industry-standard TLS",
+          "Bank details and other sensitive information are encrypted in transit using industry-standard TLS",
           "Access to personal data is restricted to authorised personnel",
-          "Personal and financial information is stored in certified, secure data centres"
+          "Personal information, and the bank details sellers provide for payouts, are stored in certified, secure data centres. Card details are not included. See Payment data."
         ]
       },
       {

@@ -72,7 +72,7 @@ export default function ProductCard({
           <img
             src={imageUri}
             alt=""
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover object-[50%_72%]"
             // Dead image URLs fall back to the gray placeholder, like the previous app
             onError={e => { e.currentTarget.style.display = 'none'; }}
           />

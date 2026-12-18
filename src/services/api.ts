@@ -194,6 +194,7 @@ export interface Item {
   createdAt?: string;
   itemName: string;
   itemModel?: string;
+  description?: string;
   brandName: string;
   listingPrice: string;
   basePrice: string;

@@ -214,12 +214,14 @@ function DesktopGallery({ images }: { images: string[] }) {
 // ─── About Dropdown ───────────────────────────────────────────────────────────
 function AboutDropdown({
   productName,
+  description,
   specs,
   bodySize,
   contentSize,
   contentLine,
 }: {
   productName: string;
+  description?: string;
   specs: string[];
   bodySize: number;
   contentSize: number;
@@ -236,12 +238,21 @@ function AboutDropdown({
         <Chevron dir={open ? 'up' : 'down'} />
       </button>
       {open && (
-        <div className="flex flex-col gap-1 pb-2">
-          {specs.map(spec => (
-            <span key={spec} className="font-dm text-black" style={{ fontSize: contentSize, lineHeight: `${contentLine}px` }}>
-              • {spec}
-            </span>
-          ))}
+        <div className="flex flex-col gap-2 pb-2">
+          {description?.trim() ? (
+            <p className="whitespace-pre-line text-justify font-dm text-black" style={{ fontSize: contentSize, lineHeight: `${contentLine}px` }}>
+              {description.trim()}
+            </p>
+          ) : null}
+          {specs.length > 0 ? (
+            <div className="flex flex-col gap-1">
+              {specs.map(spec => (
+                <span key={spec} className="font-dm text-black" style={{ fontSize: contentSize, lineHeight: `${contentLine}px` }}>
+                  • {spec}
+                </span>
+              ))}
+            </div>
+          ) : null}
         </div>
       )}
     </div>
@@ -573,7 +584,7 @@ export default function ProductPageClient() {
             <div className="flex flex-1 flex-col gap-4 py-12 ps-12">
               {infoBlock}
               {ctaRow}
-              <AboutDropdown productName={productName} specs={specs} bodySize={bodySize} contentSize={contentSize} contentLine={contentLine} />
+              <AboutDropdown productName={productName} description={item.description} specs={specs} bodySize={bodySize} contentSize={contentSize} contentLine={contentLine} />
               {notifyBlock}
               {deliveryBlock}
             </div>
@@ -602,7 +613,7 @@ export default function ProductPageClient() {
         {infoBlock}
         <MobileCarousel images={item.imageUrls} />
         {ctaRow}
-        <AboutDropdown productName={productName} specs={specs} bodySize={bodySize} contentSize={contentSize} contentLine={contentLine} />
+        <AboutDropdown productName={productName} description={item.description} specs={specs} bodySize={bodySize} contentSize={contentSize} contentLine={contentLine} />
         {notifyBlock}
         {deliveryBlock}
       </div>

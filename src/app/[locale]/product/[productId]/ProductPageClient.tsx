@@ -162,7 +162,7 @@ function DesktopGallery({ images }: { images: string[] }) {
       </div>
       <div className="relative overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={images[selectedIdx]} alt="" className="object-cover" style={{ width: containerW, height: 1036 }} onError={e => { e.currentTarget.style.visibility = 'hidden'; }} onLoad={e => { e.currentTarget.style.visibility = 'visible'; }} />
+        <img src={images[selectedIdx]} alt="" className="object-contain" style={{ width: containerW, height: 1036 }} onError={e => { e.currentTarget.style.visibility = 'hidden'; }} onLoad={e => { e.currentTarget.style.visibility = 'visible'; }} />
         <button
           className="absolute start-2 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center"
           onClick={() => setSelectedIdx(i => (i - 1 + images.length) % images.length)}

@@ -23,7 +23,7 @@ export const KUWAIT_AREAS: Record<string, string[]> = {
   ],
   'Al Ahmadi': [
     'Ahmadi', 'Fahaheel', 'Mangaf', 'Mahboula', 'Abu Halifa', 'Fintas',
-    'Egaila', 'Hadiya', 'Dhaher', 'Riqqa', 'Sabah Al-Ahmad', 'Al-Khiran',
+    'Egaila', 'Hadiya', 'Dhaher', 'Riqqa', 'Sabah Al-Ahmad', 'Umm Al Haiman', 'Al-Khiran',
     'Wafra', 'Jaber Al-Ali', 'Fahad Al-Ahmad',
   ],
   'Al Jahra': [

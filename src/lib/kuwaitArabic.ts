@@ -102,6 +102,7 @@ export const PLACE_AR: Record<string, string> = {
   Wafra: 'الوفرة',
   Zour: 'الزور',
   'Sabah Al-Ahmad Sea City': 'مدينة صباح الأحمد البحرية',
+  'Umm Al Haiman': 'أم الهيمان',
   Shuaiba: 'الشعيبة',
   Julaia: 'الجليعة',
 

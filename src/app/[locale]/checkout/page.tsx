@@ -19,6 +19,9 @@ import {
   requestEmailOtp,
   checkEmailVerified,
   updateOrderShippingAddress,
+  fetchDeliveryFees,
+  deliveryFeeForArea,
+  type DeliveryFees,
   AuthUser,
 } from '@/services/api';
 import MyFatoorahEmbed, { MFWidgetResult } from '@/components/checkout/MyFatoorahEmbed';
@@ -170,7 +173,15 @@ function CheckoutPageInner() {
   const [discountAmount, setDiscountAmount] = useState(0);
   const [discountError, setDiscountError] = useState('');
   const { items: cartItems, subtotal, clear: clearCart } = useCart();
-  const total = Math.max(0, subtotal - discountAmount);
+
+  // Area-based Standard delivery fee — fetched once, resolved from the selected area.
+  const [deliveryFees, setDeliveryFees] = useState<DeliveryFees | null>(null);
+  useEffect(() => {
+    fetchDeliveryFees().then(setDeliveryFees).catch(() => setDeliveryFees(null));
+  }, []);
+  const deliveryFee = deliveryFeeForArea(area, deliveryFees);
+
+  const total = Math.max(0, subtotal - discountAmount) + deliveryFee;
 
   const activeCartItems = cartItems.filter(i => !i.isSold);
 
@@ -1112,7 +1123,7 @@ function CheckoutPageInner() {
 
       {[
         { label: t('subtotal', { count: cartItems.length, n: num(cartItems.length) }), value: money(subtotal.toFixed(2)) },
-        { label: t('shipping'), value: t('free') },
+        { label: t('shipping'), value: deliveryFee > 0 ? money(deliveryFee.toFixed(2)) : t('free') },
       ].map(({ label, value }) => (
         <div key={label} className="flex flex-row justify-between py-[6px]">
           <span className="font-dm text-[14px] text-black">{label}</span>

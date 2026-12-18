@@ -656,6 +656,33 @@ export async function fetchShippingMethods(): Promise<{ _id: string; name: strin
   return data.data;
 }
 
+// ─── Area-based delivery fee ──────────────────────────────────────────────────
+
+export interface DeliveryFees {
+  defaultFee: number;
+  overrides: { area: string; fee: number }[];
+}
+
+/** The area-based Standard delivery fee config (default + per-area overrides). */
+export async function fetchDeliveryFees(): Promise<DeliveryFees> {
+  const data = await request<{ data: DeliveryFees }>('/api/shipping/delivery-fees');
+  return data.data;
+}
+
+/** Normalise an area name for tolerant matching (mirrors the backend). */
+function normaliseArea(area: string): string {
+  return area.trim().toLowerCase().replace(/\bal[-\s]/g, 'al ').replace(/\s+/g, ' ');
+}
+
+/** Resolve the Standard delivery fee for an area from a fetched config. */
+export function deliveryFeeForArea(area: string | undefined | null, fees: DeliveryFees | null): number {
+  if (!fees) return 0;
+  if (!area) return fees.defaultFee;
+  const target = normaliseArea(area);
+  const hit = fees.overrides.find(o => normaliseArea(o.area) === target);
+  return hit ? hit.fee : fees.defaultFee;
+}
+
 // ─── Checkout / Payments (MyFatoorah) ─────────────────────────────────────────
 
 export interface GuestInfo {

@@ -76,7 +76,6 @@ function CartPageInner() {
       */}
 
       {[
-        { label: t('shipping'), value: t('free') },
         { label: t('subtotal'), value: money(subtotal.toFixed(2)) },
         { label: t('totalLabel'), value: money(total.toFixed(2)) },
       ].map(({ label, value }) => (

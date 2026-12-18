@@ -121,7 +121,7 @@ function CartPageInner() {
                   onClick={() => router.push(`/product/${item.id}`)}
                   role="button"
                 >
-                  <div className={`h-[145px] w-[137px] shrink-0 ${item.isSold ? 'bg-lightGrey' : 'bg-[rgba(197,112,93,0.2)]'}`}>
+                  <div className={`h-[171px] w-[137px] shrink-0 ${item.isSold ? 'bg-lightGrey' : 'bg-[rgba(197,112,93,0.2)]'}`}>
                     {item.imageUri ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img

@@ -44,12 +44,12 @@ export default function ProductCard({
   const isDesktop = useIsDesktop();
   const t = useTranslations('Common');
 
-  // Base: 255px wide. Image area is a 4:5 portrait (255 × 319) so the portrait
-  // bag photos show more of the bag + the table surface (less object-cover crop).
-  // Info area stays 101px tall.
+  // Base: 255px wide. Image area 255 × 340 — a touch taller than the photos'
+  // native 4:5 (255×319), so object-cover trims a sliver of background wall off
+  // the sides while keeping the full bag + table. Info area stays 101px tall.
   const baseW = cardWidth ?? (isDesktop ? 255 : 160);
   const scale = baseW / 255;
-  const imgH = Math.round(319 * scale);
+  const imgH = Math.round(340 * scale);
   const cardH = imgH + Math.round(101 * scale);
   const textSize = isDesktop ? 14 : 11;
   const heartSize = isDesktop ? 22 : 18;

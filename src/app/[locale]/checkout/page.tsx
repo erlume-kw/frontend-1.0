@@ -998,7 +998,7 @@ function CheckoutPageInner() {
               <div className="flex flex-row items-center gap-3 bg-[#EFF5FF] px-4 py-[14px]">
                 <span className="block h-[18px] w-[18px] rounded-full border border-primary bg-primary" />
                 <div className="flex flex-col gap-[2px]">
-                  <span className="font-dm text-[14px] text-black">{t('express')}</span>
+                  <span className="font-dm text-[14px] text-black">{t('standard')}</span>
                   <span className="font-dm text-[12px] text-muted">{t('withinKuwait')}</span>
                 </div>
               </div>

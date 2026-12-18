@@ -820,6 +820,7 @@
     "delivery": "التوصيل",
     "deliveryMethods": "طرق التوصيل",
     "express": "سريع",
+    "standard": "عادي",
     "withinKuwait": "التوصيل داخل الكويت",
     "addressTitle": "العنوان",
     "agree": "بإتمام هذا الطلب فإنك توافق على <terms>الشروط والأحكام</terms> و<returns>سياسة الإرجاع</returns>.",

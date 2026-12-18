@@ -820,6 +820,7 @@
     "delivery": "Delivery",
     "deliveryMethods": "Delivery methods",
     "express": "Express",
+    "standard": "Standard",
     "withinKuwait": "Delivery within Kuwait",
     "addressTitle": "Address",
     "agree": "By placing this order you agree to our <terms>Terms</terms> and <returns>Returns Policy</returns>.",

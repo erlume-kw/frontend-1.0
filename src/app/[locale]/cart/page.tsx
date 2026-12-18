@@ -124,7 +124,7 @@ function CartPageInner() {
                       <img
                         src={item.imageUri}
                         alt=""
-                        className="h-full w-full object-cover object-[50%_80%]"
+                        className="h-full w-full object-cover object-bottom"
                         onError={e => { e.currentTarget.style.display = 'none'; }}
                       />
                     ) : null}

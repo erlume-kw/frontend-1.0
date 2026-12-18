@@ -1,7 +1,7 @@
 'use client';
 
 import { useNumerals } from '@/lib/useNumerals';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useParams } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link, useRouter } from '@/i18n/navigation';
@@ -99,13 +99,44 @@ function MobileCarousel({ images }: { images: string[] }) {
   // the colours are sampled from the physical left / right of the picture
   const startColor = isRtl ? arrowColors.right : arrowColors.left;
   const endColor = isRtl ? arrowColors.left : arrowColors.right;
-  const prev = () => setIdx(i => (i - 1 + images.length) % images.length);
-  const next = () => setIdx(i => (i + 1) % images.length);
+  const scrollerRef = useRef<HTMLDivElement>(null);
+
+  const scrollToIdx = (i: number) => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const clamped = Math.min(Math.max(i, 0), images.length - 1);
+    el.scrollTo({ left: clamped * el.clientWidth * (isRtl ? -1 : 1), behavior: 'smooth' });
+  };
+  const prev = () => scrollToIdx(idx - 1);
+  const next = () => scrollToIdx(idx + 1);
+
+  const onScroll = () => {
+    const el = scrollerRef.current;
+    if (!el || el.clientWidth === 0) return;
+    const i = Math.round(Math.abs(el.scrollLeft) / el.clientWidth);
+    setIdx(Math.min(Math.max(i, 0), images.length - 1));
+  };
 
   return (
     <div className="relative w-full overflow-hidden" style={{ aspectRatio: '0.66' }}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={images[idx]} alt="" className="h-full w-full object-cover" onError={e => { e.currentTarget.style.visibility = 'hidden'; }} onLoad={e => { e.currentTarget.style.visibility = 'visible'; }} />
+      {/* Native horizontal swipe: finger-scroll with snap, arrows/dots still work */}
+      <div
+        ref={scrollerRef}
+        onScroll={onScroll}
+        className="flex h-full w-full snap-x snap-mandatory overflow-x-auto overflow-y-hidden scroll-smooth [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {images.map((src, i) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            key={i}
+            src={src}
+            alt=""
+            className="h-full w-full flex-shrink-0 snap-center object-cover"
+            onError={e => { e.currentTarget.style.visibility = 'hidden'; }}
+            onLoad={e => { e.currentTarget.style.visibility = 'visible'; }}
+          />
+        ))}
+      </div>
 
       <button
         className="absolute start-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center"
@@ -122,7 +153,7 @@ function MobileCarousel({ images }: { images: string[] }) {
 
       <div className="absolute inset-x-0 bottom-3 flex flex-row justify-center gap-[6px]">
         {images.map((_, i) => (
-          <button key={i} onClick={() => setIdx(i)}>
+          <button key={i} onClick={() => scrollToIdx(i)}>
             <span
               className={`block h-[7px] w-[7px] rounded-[4px] ${i === idx ? 'bg-white' : 'bg-white/50'}`}
             />

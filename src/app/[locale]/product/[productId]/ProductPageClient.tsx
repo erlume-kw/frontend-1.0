@@ -154,7 +154,7 @@ function DesktopGallery({ images }: { images: string[] }) {
             <img
               src={uri}
               alt=""
-              className={`object-cover object-[50%_80%] ${selectedIdx === i ? 'outline outline-2 outline-primary' : ''}`}
+              className={`object-cover object-bottom ${selectedIdx === i ? 'outline outline-2 outline-primary' : ''}`}
               style={{ width: thumbW, height: 268 }}
             />
           </button>

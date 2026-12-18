@@ -76,7 +76,6 @@ function CartPageInner() {
       */}
 
       {[
-        { label: t('subtotal'), value: money(subtotal.toFixed(2)) },
         { label: t('totalLabel'), value: money(total.toFixed(2)) },
       ].map(({ label, value }) => (
         <div key={label} className="flex flex-row justify-between py-[6px]">
@@ -119,13 +118,13 @@ function CartPageInner() {
                   onClick={() => router.push(`/product/${item.id}`)}
                   role="button"
                 >
-                  <div className={`h-[183px] w-[137px] shrink-0 overflow-hidden ${item.isSold ? 'bg-lightGrey' : 'bg-[rgba(197,112,93,0.2)]'}`}>
+                  <div className={`h-[137px] w-[137px] shrink-0 overflow-hidden ${item.isSold ? 'bg-lightGrey' : 'bg-[rgba(197,112,93,0.2)]'}`}>
                     {item.imageUri ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={item.imageUri}
                         alt=""
-                        className="h-full w-full object-cover object-[50%_90%]"
+                        className="h-full w-full object-cover object-[50%_80%]"
                         onError={e => { e.currentTarget.style.display = 'none'; }}
                       />
                     ) : null}

@@ -16,6 +16,7 @@ import { useIsDesktop } from '@/lib/useIsDesktop';
 import { useWindowWidth } from '@/lib/useWindowWidth';
 import { usePaginatedItems } from '@/lib/usePaginatedItems';
 import { fetchDrops, fetchDropItemsPage, type ItemsPage } from '@/services/api';
+import { getItemThumbnail } from '@/lib/itemThumbnail';
 
 // Same card-width math as the drop detail page, so the grid matches exactly.
 function useCardWidth(isDesktop: boolean, viewportWidth: number) {
@@ -132,10 +133,10 @@ export default function NewArrivalsPage() {
                       brand={item.brandName}
                       name={item.itemName}
                       price={money(item.listingPrice)}
-                      imageUri={item.imageUrls?.[0]}
+                      imageUri={getItemThumbnail(item)}
                       cardWidth={cardWidth}
                       isWishlisted={isInWishlist(item._id)}
-                      onWishlistPress={() => toggleWishlist({ id: item._id, brand: item.brandName, sub: item.itemName, price: `${item.listingPrice} KWD`, imageUri: item.imageUrls?.[0] })}
+                      onWishlistPress={() => toggleWishlist({ id: item._id, brand: item.brandName, sub: item.itemName, price: `${item.listingPrice} KWD`, imageUri: getItemThumbnail(item) })}
                       onPress={() => openProduct(item._id)}
                     />
                   ))}

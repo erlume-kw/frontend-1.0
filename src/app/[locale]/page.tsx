@@ -25,6 +25,7 @@ import {
   type Item,
   type Banner,
 } from '@/services/api';
+import { getItemThumbnail } from '@/lib/itemThumbnail';
 
 /** The upcoming drop releasing soonest (release date still in the future), if any. */
 function nextUpcomingDrop(drops: Drop[]): Drop | null {
@@ -315,7 +316,7 @@ export default function HomePage() {
                   brand={item.brandName}
                   name={item.itemName}
                   price={money(item.listingPrice)}
-                  imageUri={item.imageUrls?.[0]}
+                  imageUri={getItemThumbnail(item)}
                   sold={item.itemStatus === 'sold'}
                   isWishlisted={isInWishlist(item._id)}
                   onWishlistPress={
@@ -327,7 +328,7 @@ export default function HomePage() {
                             brand: item.brandName,
                             sub: item.itemName,
                             price: `${item.listingPrice} KWD`,
-                            imageUri: item.imageUrls?.[0],
+                            imageUri: getItemThumbnail(item),
                           })
                   }
                   onPress={() => openProduct(item._id)}
@@ -343,7 +344,7 @@ export default function HomePage() {
                 brand={item.brandName}
                 name={item.itemName}
                 price={money(item.listingPrice)}
-                imageUri={item.imageUrls?.[0]}
+                imageUri={getItemThumbnail(item)}
                 cardWidth={cardW}
                 sold={item.itemStatus === 'sold'}
                 isWishlisted={isInWishlist(item._id)}
@@ -356,7 +357,7 @@ export default function HomePage() {
                           brand: item.brandName,
                           sub: item.itemName,
                           price: `${item.listingPrice} KWD`,
-                          imageUri: item.imageUrls?.[0],
+                          imageUri: getItemThumbnail(item),
                         })
                 }
                 onPress={() => openProduct(item._id)}

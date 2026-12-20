@@ -22,6 +22,7 @@ import { useWindowWidth } from '@/lib/useWindowWidth';
 import { useMoney } from '@/lib/useMoney';
 import { fetchItemById, fetchItems, requestEmailOtp, submitNotifyRequest, getAccessToken, type Item } from '@/services/api';
 import VerifyEmailModal from '@/components/VerifyEmailModal';
+import { getItemThumbnail } from '@/lib/itemThumbnail';
 
 const isValidEmail = (val: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim());
 
@@ -275,7 +276,7 @@ function RelatedGrid({ isDesktop, excludeId }: { isDesktop: boolean; excludeId: 
       setShowSignInModal(true);
       return;
     }
-    toggleWishlist({ id: item._id, brand: item.brandName, sub: item.itemName, price: `${item.listingPrice} KWD`, imageUri: item.imageUrls?.[0] });
+    toggleWishlist({ id: item._id, brand: item.brandName, sub: item.itemName, price: `${item.listingPrice} KWD`, imageUri: getItemThumbnail(item) });
   };
 
   useEffect(() => {
@@ -308,7 +309,7 @@ function RelatedGrid({ isDesktop, excludeId }: { isDesktop: boolean; excludeId: 
             brand={item.brandName}
             name={item.itemName}
             price={money(item.listingPrice)}
-            imageUri={item.imageUrls?.[0]}
+            imageUri={getItemThumbnail(item)}
             cardWidth={cardW}
             onPress={() => router.push(`/product/${item._id}`)}
             onWishlistPress={() => handleWishlistPress(item)}
@@ -459,7 +460,7 @@ export default function ProductPageClient() {
     item.condition ? t('condition', { value: label('conditions', item.condition, item.condition.replace(/_/g, ' ')) }) : null,
     item.year ? t('year', { value: num(item.year) }) : null,
   ].filter(Boolean) as string[];
-  const productItem: WishlistItem = { id: item._id, brand: item.brandName, sub: item.itemName, price: `${item.listingPrice} KWD`, imageUri: item.imageUrls?.[0] };
+  const productItem: WishlistItem = { id: item._id, brand: item.brandName, sub: item.itemName, price: `${item.listingPrice} KWD`, imageUri: getItemThumbnail(item) };
   const inWishlist = isInWishlist(item._id);
 
   const infoBlock = (

@@ -208,6 +208,8 @@ export interface Item {
   size: string;
   year?: string;
   imageUrls: string[];
+  /** May hold a repositioned view of the first photo — see getItemThumbnail. */
+  mainImageUrl?: string;
   approved: boolean;
   drop_id?: string;
   seller_id?: string;

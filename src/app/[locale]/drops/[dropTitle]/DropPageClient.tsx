@@ -17,6 +17,7 @@ import { useIsDesktop } from '@/lib/useIsDesktop';
 import { useWindowWidth } from '@/lib/useWindowWidth';
 import { fetchDropById, fetchDropItemsPage, type Drop, type Item } from '@/services/api';
 import { useDropText } from '@/lib/useDropText';
+import { getItemThumbnail } from '@/lib/itemThumbnail';
 
 function useCardWidth(isDesktop: boolean, viewportWidth: number) {
   const numCols = isDesktop ? 4 : 2;
@@ -219,7 +220,7 @@ export default function DropPageClient() {
                         brand={item.brandName}
                         name={item.itemName}
                         price={money(item.listingPrice)}
-                        imageUri={item.imageUrls?.[0]}
+                        imageUri={getItemThumbnail(item)}
                         cardWidth={cardWidth}
                         sold={isSold}
                         wishlistDisabled={drop?.status === 'ended'}
@@ -233,7 +234,7 @@ export default function DropPageClient() {
                                   brand: item.brandName,
                                   sub: item.itemName,
                                   price: `${item.listingPrice} KWD`,
-                                  imageUri: item.imageUrls?.[0],
+                                  imageUri: getItemThumbnail(item),
                                 })
                         }
                         onPress={() => openProduct(item._id)}

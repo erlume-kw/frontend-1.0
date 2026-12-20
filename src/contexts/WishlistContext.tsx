@@ -11,6 +11,7 @@ import {
   removeFromWishlist,
   type Item,
 } from '@/services/api';
+import { getItemThumbnail } from '@/lib/itemThumbnail';
 
 export interface WishlistItem {
   id: string;
@@ -43,7 +44,7 @@ const toWishlistItem = (i: Item): WishlistItem => ({
   brand: i.brandName,
   sub: i.itemName,
   price: `${i.listingPrice} KWD`,
-  imageUri: i.imageUrls?.[0],
+  imageUri: getItemThumbnail(i),
 });
 
 export function WishlistProvider({ children }: { children: React.ReactNode }) {

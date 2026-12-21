@@ -23,9 +23,12 @@ const csp = [
   "base-uri 'self'",
   "object-src 'none'",
   "frame-ancestors 'self'",
-  "img-src 'self' data: blob: https://res.cloudinary.com",
-  "font-src 'self' data:",
-  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://res.cloudinary.com https://*.myfatoorah.com",
+  "font-src 'self' data: https://*.myfatoorah.com",
+  // MyFatoorah's embedded card + 3DS UI loads its own stylesheet from
+  // portal.myfatoorah.com (e.g. /css/Embedded/Embedded3ds.css). Without it in
+  // style-src the 3DS screen is blocked and card payments hang on "Payment Loading…".
+  "style-src 'self' 'unsafe-inline' https://*.myfatoorah.com",
   `script-src 'self' 'unsafe-inline'${devEval} https://*.myfatoorah.com https://applepay.cdn-apple.com https://challenges.cloudflare.com`,
   `connect-src 'self' https://*.erlume.com.kw https://*.myfatoorah.com${devConnect}`,
   "frame-src 'self' https://*.myfatoorah.com https://challenges.cloudflare.com",

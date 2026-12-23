@@ -259,19 +259,6 @@ export default function HomePage() {
       {/* Countdown banner */}
       {nextDropDate && <CountdownHero isDesktop={isDesktop} target={nextDropDate} />}
 
-      {/* Shop previous drops link */}
-      <div className="flex flex-col items-center bg-white py-5">
-        <MaxWidthContainer className="flex flex-col items-center">
-          <button onClick={() => router.push('/drops')}>
-            <span
-              className={`text-center font-clash font-medium text-olive underline ${isDesktop ? 'text-[20px]' : 'text-[14px]'}`}
-            >
-              {t('previousDrops')}
-            </span>
-          </button>
-        </MaxWidthContainer>
-      </div>
-
       {/* Our Latest Drop — only when there's an active drop with items to show
           (skeletons while loading). With no active drop — e.g. only UPCOMING
           drops — this is hidden instead of rendering an empty "Our Latest Drop"

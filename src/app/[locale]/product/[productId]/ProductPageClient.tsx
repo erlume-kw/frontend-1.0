@@ -96,6 +96,9 @@ function useEdgeArrowColors(src: string | undefined) {
 // ─── Image Carousel (mobile) ──────────────────────────────────────────────────
 function MobileCarousel({ images }: { images: string[] }) {
   const [idx, setIdx] = useState(0);
+  // Frame follows the first photo's own proportions so the whole bag shows,
+  // centred and uncropped (like the back office), with no empty bars.
+  const [frameAr, setFrameAr] = useState(0.8);
   const isRtl = useLocale() === 'ar';
   const arrowColors = useEdgeArrowColors(images[idx]);
   // the colours are sampled from the physical left / right of the picture
@@ -120,7 +123,7 @@ function MobileCarousel({ images }: { images: string[] }) {
   };
 
   return (
-    <div className="relative w-full overflow-hidden" style={{ aspectRatio: '0.66' }}>
+    <div className="relative w-full overflow-hidden bg-white" style={{ aspectRatio: String(frameAr) }}>
       {/* Native horizontal swipe: finger-scroll with snap, arrows/dots still work */}
       <div
         ref={scrollerRef}
@@ -133,9 +136,15 @@ function MobileCarousel({ images }: { images: string[] }) {
             key={i}
             src={src}
             alt=""
-            className="h-full w-full flex-shrink-0 snap-center object-cover"
+            className="h-full w-full flex-shrink-0 snap-center object-contain"
             onError={e => { e.currentTarget.style.visibility = 'hidden'; }}
-            onLoad={e => { e.currentTarget.style.visibility = 'visible'; }}
+            onLoad={e => {
+              e.currentTarget.style.visibility = 'visible';
+              if (i === 0) {
+                const { naturalWidth: w, naturalHeight: h } = e.currentTarget;
+                if (w > 0 && h > 0) setFrameAr(w / h);
+              }
+            }}
           />
         ))}
       </div>

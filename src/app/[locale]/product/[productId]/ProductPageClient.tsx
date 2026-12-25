@@ -93,13 +93,25 @@ function useEdgeArrowColors(src: string | undefined) {
   return colors;
 }
 
-// Horizontal framing for a gallery photo, set per-image in the back office and
-// stored as an `#ox=NN` fragment on the URL (NN = object-position X %, 0–100).
-// Lets a wide bag be slid left/right within the cover crop. Default: centred.
-function imageOffsetX(src: string): number {
-  const m = src.match(/[#;]ox=(\d{1,3})(?:[;&]|$)/);
-  if (!m) return 50;
-  return Math.min(100, Math.max(0, Number(m[1])));
+// Detail framing for a gallery photo, set per-image in the back office (grab +
+// zoom, like the thumbnail). Stored on the URL as `#df=fx,fy,fw,fh` — the chosen
+// crop rectangle as fractions (0–1) of the natural image, so it renders with no
+// pixel maths and at any delivery size. The rectangle's aspect matches this
+// frame (0.66). Absent → plain object-cover, centred (the default).
+// Returns CSS background props that reproduce the crop, or null for the default.
+function detailFrameStyle(src: string): { backgroundImage: string; backgroundSize: string; backgroundPosition: string } | null {
+  const m = src.match(/#df=([\d.]+),([\d.]+),([\d.]+),([\d.]+)(?:[;&]|$)/);
+  if (!m) return null;
+  const [fx, fy, fw, fh] = m.slice(1).map(Number);
+  if (!(fw > 0 && fw <= 1 && fh > 0 && fh <= 1)) return null;
+  // Scale the image so the crop rectangle fills the frame, then offset to it.
+  const posX = fw < 1 ? (fx / (1 - fw)) * 100 : 50;
+  const posY = fh < 1 ? (fy / (1 - fh)) * 100 : 50;
+  return {
+    backgroundImage: `url("${src}")`,
+    backgroundSize: `${100 / fw}% ${100 / fh}%`,
+    backgroundPosition: `${posX}% ${posY}%`,
+  };
 }
 
 // ─── Image Carousel (mobile) ──────────────────────────────────────────────────
@@ -136,18 +148,31 @@ function MobileCarousel({ images }: { images: string[] }) {
         onScroll={onScroll}
         className="flex h-full w-full snap-x snap-mandatory overflow-x-auto overflow-y-hidden scroll-smooth [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {images.map((src, i) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            key={i}
-            src={src}
-            alt=""
-            className="h-full w-full flex-shrink-0 snap-center object-cover"
-            style={{ objectPosition: `${imageOffsetX(src)}% 50%` }}
-            onError={e => { e.currentTarget.style.visibility = 'hidden'; }}
-            onLoad={e => { e.currentTarget.style.visibility = 'visible'; }}
-          />
-        ))}
+        {images.map((src, i) => {
+          const framed = detailFrameStyle(src);
+          if (framed) {
+            // Back-office crop (position + zoom): render as a background so the
+            // exact rectangle shows, with no need for the natural pixel size.
+            return (
+              <div
+                key={i}
+                className="h-full w-full flex-shrink-0 snap-center bg-no-repeat"
+                style={framed}
+              />
+            );
+          }
+          return (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={i}
+              src={src}
+              alt=""
+              className="h-full w-full flex-shrink-0 snap-center object-cover"
+              onError={e => { e.currentTarget.style.visibility = 'hidden'; }}
+              onLoad={e => { e.currentTarget.style.visibility = 'visible'; }}
+            />
+          );
+        })}
       </div>
 
       <button

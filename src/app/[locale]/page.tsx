@@ -26,6 +26,7 @@ import {
   type Banner,
 } from '@/services/api';
 import { getItemThumbnail } from '@/lib/itemThumbnail';
+import { optimizeImage } from '@/lib/cloudinary';
 
 /** The upcoming drop releasing soonest (release date still in the future), if any. */
 function nextUpcomingDrop(drops: Drop[]): Drop | null {
@@ -128,7 +129,7 @@ function HomeBanner({
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={banner.imageUrl}
+        src={optimizeImage(banner.imageUrl, 1600)}
         alt=""
         className="absolute inset-0 h-full w-full object-cover"
         onError={e => { e.currentTarget.style.display = 'none'; }}

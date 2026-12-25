@@ -12,6 +12,7 @@ import { SkeletonDropCard } from '@/components/ui/Skeleton';
 import { useIsDesktop } from '@/lib/useIsDesktop';
 import { fetchDrops, type Drop } from '@/services/api';
 import { useDropText } from '@/lib/useDropText';
+import { optimizeImage } from '@/lib/cloudinary';
 
 type Season = 'spring' | 'summer' | 'fall' | 'winter';
 
@@ -82,8 +83,9 @@ export default function AllDropsPage() {
                   {drop.bannerImageUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
-                      src={drop.bannerImageUrl}
+                      src={optimizeImage(drop.bannerImageUrl, 1600)}
                       alt=""
+                      loading="lazy"
                       className="absolute inset-0 h-full w-full object-cover"
                       onError={e => { e.currentTarget.style.display = 'none'; }}
                     />

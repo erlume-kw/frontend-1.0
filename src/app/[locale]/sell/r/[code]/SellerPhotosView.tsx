@@ -7,6 +7,7 @@ import SiteHeader from '@/components/layout/SiteHeader';
 import PageLayout from '@/components/layout/PageLayout';
 import SideMenu from '@/components/layout/SideMenu';
 import MaxWidthContainer from '@/components/layout/MaxWidthContainer';
+import { optimizeImage } from '@/lib/cloudinary';
 
 export default function SellerPhotosView({ photos }: { photos: string[] | null }) {
   const t = useTranslations('SellerPhotos');
@@ -27,7 +28,7 @@ export default function SellerPhotosView({ photos }: { photos: string[] | null }
               <div className="mt-2 flex flex-col gap-4">
                 {photos.map((url, i) => (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img key={url} src={url} alt={t('photoAlt', { n: i + 1 })} className="w-full border border-border object-contain" />
+                  <img key={url} src={optimizeImage(url, 800)} loading="lazy" alt={t('photoAlt', { n: i + 1 })} className="w-full border border-border object-contain" />
                 ))}
               </div>
             </>

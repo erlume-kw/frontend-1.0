@@ -23,7 +23,10 @@ const csp = [
   "base-uri 'self'",
   "object-src 'none'",
   "frame-ancestors 'self'",
-  "img-src 'self' data: blob: https://res.cloudinary.com https://*.myfatoorah.com",
+  // img.erlume.com.kw = Cloudflare R2 (migration target); res.cloudinary.com kept
+  // during the transition so already-migrated and not-yet-migrated images both load.
+  // *.myfatoorah.com stays for the embedded card + 3DS payment UI (below).
+  "img-src 'self' data: blob: https://img.erlume.com.kw https://res.cloudinary.com https://*.myfatoorah.com",
   "font-src 'self' data: https://*.myfatoorah.com",
   // MyFatoorah's embedded card + 3DS UI loads its own stylesheet from
   // portal.myfatoorah.com (e.g. /css/Embedded/Embedded3ds.css). Without it in

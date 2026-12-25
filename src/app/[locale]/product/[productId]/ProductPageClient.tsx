@@ -93,6 +93,15 @@ function useEdgeArrowColors(src: string | undefined) {
   return colors;
 }
 
+// Horizontal framing for a gallery photo, set per-image in the back office and
+// stored as an `#ox=NN` fragment on the URL (NN = object-position X %, 0–100).
+// Lets a wide bag be slid left/right within the cover crop. Default: centred.
+function imageOffsetX(src: string): number {
+  const m = src.match(/[#;]ox=(\d{1,3})(?:[;&]|$)/);
+  if (!m) return 50;
+  return Math.min(100, Math.max(0, Number(m[1])));
+}
+
 // ─── Image Carousel (mobile) ──────────────────────────────────────────────────
 function MobileCarousel({ images }: { images: string[] }) {
   const [idx, setIdx] = useState(0);
@@ -134,6 +143,7 @@ function MobileCarousel({ images }: { images: string[] }) {
             src={src}
             alt=""
             className="h-full w-full flex-shrink-0 snap-center object-cover"
+            style={{ objectPosition: `${imageOffsetX(src)}% 50%` }}
             onError={e => { e.currentTarget.style.visibility = 'hidden'; }}
             onLoad={e => { e.currentTarget.style.visibility = 'visible'; }}
           />

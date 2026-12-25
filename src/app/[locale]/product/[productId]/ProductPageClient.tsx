@@ -23,6 +23,7 @@ import { useMoney } from '@/lib/useMoney';
 import { fetchItemById, fetchItems, requestEmailOtp, submitNotifyRequest, getAccessToken, type Item } from '@/services/api';
 import VerifyEmailModal from '@/components/VerifyEmailModal';
 import { getItemThumbnail } from '@/lib/itemThumbnail';
+import { optimizeImage } from '@/lib/cloudinary';
 
 const isValidEmail = (val: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim());
 
@@ -581,7 +582,7 @@ export default function ProductPageClient() {
       >
         <MaxWidthContainer className="px-16">
           <div className="flex flex-row items-start">
-            <DesktopGallery images={item.imageUrls} />
+            <DesktopGallery images={(item.imageUrls ?? []).map(u => optimizeImage(u, 1600))} />
             <div className="flex flex-1 flex-col gap-4 py-12 ps-12">
               {infoBlock}
               {ctaRow}
@@ -612,7 +613,7 @@ export default function ProductPageClient() {
     >
       <div className="flex flex-col gap-[14px] px-4 pt-6">
         {infoBlock}
-        <MobileCarousel images={item.imageUrls} />
+        <MobileCarousel images={(item.imageUrls ?? []).map(u => optimizeImage(u, 1600))} />
         {ctaRow}
         <AboutDropdown productName={productName} description={item.description} specs={specs} bodySize={bodySize} contentSize={contentSize} contentLine={contentLine} />
         {notifyBlock}

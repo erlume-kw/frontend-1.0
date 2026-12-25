@@ -13,6 +13,7 @@ import SideMenu from '@/components/layout/SideMenu';
 import MaxWidthContainer from '@/components/layout/MaxWidthContainer';
 import { useIsDesktop } from '@/lib/useIsDesktop';
 import { useCart } from '@/contexts/CartContext';
+import { optimizeImage } from '@/lib/cloudinary';
 // Promo code lives on the checkout page only (it must re-price the live payment
 // session, which the cart can't do). Cart promo UI is commented out below.
 // import { validateDiscountCode } from '@/services/api';
@@ -122,8 +123,9 @@ function CartPageInner() {
                     {item.imageUri ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
-                        src={item.imageUri}
+                        src={optimizeImage(item.imageUri, 800)}
                         alt=""
+                        loading="lazy"
                         className="h-full w-full object-cover object-bottom"
                         onError={e => { e.currentTarget.style.display = 'none'; }}
                       />

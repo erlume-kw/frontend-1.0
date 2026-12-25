@@ -3,6 +3,7 @@
 import React from 'react';
 import { useTranslations } from 'next-intl';
 import { useIsDesktop } from '@/lib/useIsDesktop';
+import { optimizeImage } from '@/lib/cloudinary';
 import HeartIcon from './HeartIcon';
 
 interface ProductCardProps {
@@ -72,8 +73,9 @@ export default function ProductCard({
         {imageUri ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={imageUri}
+            src={optimizeImage(imageUri, 800)}
             alt=""
+            loading="lazy"
             className="h-full w-full object-cover object-[50%_90%]"
             // Dead image URLs fall back to the gray placeholder, like the previous app
             onError={e => { e.currentTarget.style.display = 'none'; }}

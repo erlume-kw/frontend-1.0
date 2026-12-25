@@ -16,6 +16,10 @@ export function getItemThumbnail(item: {
 }): string | undefined {
   const first = item.imageUrls?.[0];
   const positioned = item.mainImageUrl;
+  // A migrated cover (baked to the card shape at migration time, served from R2 /
+  // any non-Cloudinary host) is already the right crop — trust it as-is. The
+  // crop-ratio check below only applies to legacy Cloudinary c_crop URLs.
+  if (positioned && !positioned.includes('res.cloudinary.com')) return positioned;
   const match = positioned?.match(POSITION_SEGMENT);
   if (!positioned || !match || positioned.replace(POSITION_SEGMENT, '') !== first) return first;
   const ratio = Number(match[1]) / Number(match[2]);
